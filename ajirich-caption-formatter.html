@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faceless Caption Formatter — Chunky Captions for TikTok/Reels/Shorts | AjiRich</title>
+<meta name="description" content="Paste your script, get chunky captions (max 4 words per line) that stay readable in 1 second. Free tool for faceless creators.">
+<meta property="og:title" content="Faceless Caption Formatter | AjiRich"><meta property="og:description" content="Readable in 1 second or gone. Format captions for faceless short-form video.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many words per caption line?","acceptedAnswer":{"@type":"Answer","text":"Four or fewer keeps each line readable at scroll speed on mobile."}},{"@type":"Question","name":"Is this tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs entirely in your browser; nothing is uploaded."}}]}</script>
+<style>
+:root{--bg:#0b0714;--card:#17102a;--violet:#8b5cf6;--cyan:#22d3ee;--text:#f4f1ff;--muted:#b8add6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1656,var(--bg));color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0}
+.eyebrow{color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid #2e2154;border-radius:18px;padding:24px;margin:24px 0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+textarea{width:100%;min-height:120px;background:#0e0a1f;color:var(--text);border:1px solid #3a2a6b;border-radius:12px;padding:14px;font:inherit}
+label{font-weight:600}input[type=range]{accent-color:var(--violet);width:100%}
+button{background:linear-gradient(90deg,var(--violet),var(--cyan));color:#0b0714;border:0;border-radius:12px;padding:13px 22px;font-weight:800;cursor:pointer;transition:transform .15s}button:hover{transform:translateY(-1px)}
+#out{white-space:pre-wrap;background:#0e0a1f;border:1px dashed #3a2a6b;border-radius:12px;padding:16px;min-height:90px;font-weight:700}
+.cta{display:inline-block;margin-top:8px;color:var(--cyan);font-weight:700}small{color:var(--muted)}
+</style></head><body><main>
+<p class="eyebrow">AjiRich · Creator Tools</p>
+<h1>Faceless Caption Formatter</h1>
+<p>Your face isn't in the video — your captions are. Paste a script and get chunky, scroll-proof caption lines.</p>
+<section class="card">
+<label for="script">Your script</label>
+<textarea id="script" placeholder="Your faceless Reel feels slow because of three cuts nobody talks about">Your faceless Reel feels slow because of three cuts nobody talks about</textarea>
+<label for="words">Words per line: <span id="wv">4</span></label>
+<input type="range" id="words" min="2" max="6" value="4">
+<p><button id="go">Format captions</button> <button id="copy" type="button">Copy result</button></p>
+<div id="out" aria-live="polite"></div>
+<p><small id="meta"></small></p>
+</section>
+<section class="card"><h2>Next step</h2>
+<p>Captions fixed? Fill them with hooks that stop the scroll.</p>
+<a class="cta" href="https://ajirich.gumroad.com/l/free-faceless-tiktok-prompts?utm_source=microsite&utm_medium=tool&utm_campaign=ajirich_capcut-reels&utm_content=caption-formatter">Get the free Faceless TikTok Prompt Pack →</a>
+<p><small>AjiRich hub — tools &amp; systems for faceless creators. No income claims. This page contains a link to our own store.</small></p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+$('words').oninput=e=>$('wv').textContent=e.target.value;
+function fmt(){const w=+$('words').value,words=$('script').value.trim().split(/\s+/).filter(Boolean),lines=[];
+for(let i=0;i<words.length;i+=w)lines.push(words.slice(i,i+w).join(' '));
+$('out').textContent=lines.join('\n')||'Paste a script first.';
+$('meta').textContent=lines.length?lines.length+' caption lines · est. '+(lines.length*0.9).toFixed(1)+'s at a brisk pace · hook = line 1, keep it under 2 seconds.':'';}
+$('go').onclick=fmt;$('copy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);fmt();
+</script></body></html>
